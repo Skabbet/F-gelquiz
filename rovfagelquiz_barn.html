@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fågelquiz – Rovfåglar i Norden</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#eef6ee;
+  text-align:center;
+}
+.container {
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:20px;
+  border-radius:15px;
+}
+img {
+  max-width:100%;
+  border-radius:15px;
+}
+button {
+  display:block;
+  width:90%;
+  margin:12px auto;
+  padding:15px;
+  font-size:20px;
+  border-radius:12px;
+}
+#result {
+  font-size:22px;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🦅 Rovfågelquiz för barn</h1>
+<p>Lyssna och titta – vilken rovfågel är det?</p>
+
+<img id="birdImage" src="" alt="Fågelbild">
+<br><br>
+<audio id="birdSound" controls></audio>
+
+<div id="answers"></div>
+<p id="result"></p>
+
+<button onclick="nextQuestion()">➡️ Nästa rovfågel</button>
+</div>
+
+<script>
+const questions = [
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Haliaeetus_albicilla_1_%28Martin_Mecnarowski%29.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Haliaeetus_albicilla_call.ogg",
+    correct: "Havsörn",
+    options: ["Havsörn", "Kungsörn", "Fiskgjuse"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Aquila_chrysaetos_1.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/8/8d/Aquila_chrysaetos_call.ogg",
+    correct: "Kungsörn",
+    options: ["Kungsörn", "Havsörn", "Ormvråk"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/5/5e/Pandion_haliaetus.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/4/49/Pandion_haliaetus_call.ogg",
+    correct: "Fiskgjuse",
+    options: ["Fiskgjuse", "Havsörn", "Brun kärrhök"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Buteo_buteo_2.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Buteo_buteo_call.ogg",
+    correct: "Ormvråk",
+    options: ["Ormvråk", "Fjällvråk", "Kungsörn"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Buteo_lagopus_1.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/6/67/Buteo_lagopus_call.ogg",
+    correct: "Fjällvråk",
+    options: ["Fjällvråk", "Ormvråk", "Havsörn"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Accipiter_gentilis.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/5/5e/Accipiter_gentilis_call.ogg",
+    correct: "Duvhök",
+    options: ["Duvhök", "Sparvhök", "Falk"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Accipiter_nisus_male.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/7/74/Accipiter_nisus_call.ogg",
+    correct: "Sparvhök",
+    options: ["Sparvhök", "Duvhök", "Tornfalk"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/8/82/Falco_tinnunculus.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/4/4d/Falco_tinnunculus_call.ogg",
+    correct: "Tornfalk",
+    options: ["Tornfalk", "Lärkfalk", "Pilgrimsfalk"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/6/6c/Falco_peregrinus_good_-_Christopher_Watson.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/6/63/Falco_peregrinus_call.ogg",
+    correct: "Pilgrimsfalk",
+    options: ["Pilgrimsfalk", "Tornfalk", "Jaktfalk"]
+  },
+  {
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/4b/Falco_rusticolus.jpg",
+    sound: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Falco_rusticolus_call.ogg",
+    correct: "Jaktfalk",
+    options: ["Jaktfalk", "Pilgrimsfalk", "Lärkfalk"]
+  }
+];
+
+let current = 0;
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("birdImage").src = q.image;
+  document.getElementById("birdSound").src = q.sound;
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  document.getElementById("result").innerText = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(opt);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(answer) {
+  const q = questions[current];
+  if (answer === q.correct) {
+    document.getElementById("result").innerText = "🎉 Rätt! Det är en " + q.correct + "!";
+  } else {
+    document.getElementById("result").innerText = "❌ Nästan! Rätt svar: " + q.correct;
+  }
+}
+
+function nextQuestion() {
+  current = (current + 1) % questions.length;
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
